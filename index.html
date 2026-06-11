@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFIM — Al Ahly Financial Investments Management | POC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#00053e; --navy2:#0a1163; --orange:#f67d30; --grey:#8e9191;
+  --ice:#eef0f8; --white:#ffffff; --ink:#11142b;
+  --font-en:'Sora',sans-serif; --font-ar:'IBM Plex Sans Arabic',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-en);background:var(--navy);color:var(--white);overflow-x:hidden}
+html[dir="rtl"] body{font-family:var(--font-ar)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%}
+
+/* ====== ticker ====== */
+.ticker{background:#020314;border-bottom:1px solid rgba(246,125,48,.25);overflow:hidden;white-space:nowrap;font-size:.78rem;padding:.45rem 0}
+.ticker-track{display:inline-block;animation:tick 45s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html[dir="rtl"] .ticker-track{animation-name:tick-rtl}
+@keyframes tick-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.ticker span{margin:0 1.6rem;color:var(--grey)}
+.ticker b{color:var(--white);font-weight:600}
+.ticker em{font-style:normal;color:var(--orange)}
+
+/* ====== header ====== */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.2rem;
+  padding:.7rem 4vw;background:rgba(0,5,62,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand img{height:42px;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.brand:hover img{transform:rotateY(180deg)}
+.brand-name{line-height:1.1;font-size:.72rem;letter-spacing:.12em;color:var(--grey);text-transform:uppercase}
+.brand-name b{display:block;color:var(--white);font-size:.95rem;letter-spacing:.04em}
+nav{display:flex;gap:.2rem;margin-inline-start:auto;flex-wrap:wrap}
+nav button{position:relative;padding:.55rem .85rem;color:#c6c9dd;font-size:.86rem;border-radius:8px;transition:color .3s,background .3s}
+nav button::after{content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;background:var(--orange);transition:width .35s,left .35s;border-radius:2px}
+nav button:hover{color:#fff}
+nav button:hover::after,nav button.active::after{width:60%;left:20%}
+nav button.active{color:var(--orange)}
+.lang-btn{border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:.4rem .9rem;font-size:.8rem;transition:all .3s}
+.lang-btn:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.cta{background:var(--orange);color:#1a0b00;font-weight:700;padding:.55rem 1.2rem;border-radius:24px;font-size:.85rem;
+  transition:border-radius .45s,transform .3s,box-shadow .3s}
+.cta:hover{border-radius:6px;transform:translateY(-2px);box-shadow:0 10px 28px rgba(246,125,48,.45)}
+
+/* ====== hero ====== */
+.hero{position:relative;min-height:88vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;
+  padding:4rem 6vw;perspective:1100px;overflow:hidden;
+  background:radial-gradient(1200px 600px at 75% 20%,rgba(246,125,48,.12),transparent 60%),
+             radial-gradient(900px 700px at 10% 90%,rgba(38,48,160,.35),transparent 65%),var(--navy)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;
+  mask-image:radial-gradient(700px at 60% 40%,#000,transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;color:var(--orange);letter-spacing:.22em;font-size:.72rem;text-transform:uppercase;margin-bottom:1.2rem}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--orange)}
+h1{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 .accent{color:var(--orange)}
+.hero p.lead{margin:1.4rem 0 2.2rem;max-width:34rem;color:#b9bdd6;font-size:1.05rem;line-height:1.7;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.ghost{border:1px solid rgba(255,255,255,.3);padding:.7rem 1.5rem;border-radius:28px;transition:all .4s}
+.ghost:hover{border-color:var(--orange);color:var(--orange);border-radius:8px}
+.cta.big{padding:.75rem 1.7rem;font-size:.95rem}
+
+/* 3D shield monument */
+.monument{position:relative;height:430px;transform-style:preserve-3d;transition:transform .15s ease-out;margin:auto;width:300px}
+.bar{position:absolute;bottom:40px;width:74px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,1.3,.3,1)}
+.bar .face{position:absolute;inset:0;border-radius:8px 8px 50% 50%/8px 8px 18% 18%}
+.bar .front{background:linear-gradient(180deg,#a9acb4,#73767e);transform:translateZ(19px)}
+.bar .back{background:#3c3f49;transform:translateZ(-19px)}
+.bar .side-l{width:38px;left:-19px;top:0;bottom:0;position:absolute;background:linear-gradient(90deg,#54575f,#8e9191);transform:rotateY(90deg)}
+.bar .side-r{width:38px;right:-19px;top:0;bottom:0;position:absolute;background:linear-gradient(90deg,#8e9191,#43464e);transform:rotateY(90deg)}
+.bar.b1{left:24px;height:300px;border-radius:0 0 60px 8px}
+.bar.b1 .face{border-radius:8px 8px 60px 10px}
+.bar.b2{left:114px;height:330px}
+.bar.b2 .face{border-radius:8px}
+.bar.b3{left:204px;height:300px}
+.bar.b3 .face{border-radius:8px 8px 10px 60px}
+.monument:hover .bar.b1{transform:translateZ(34px) translateY(-10px)}
+.monument:hover .bar.b2{transform:translateZ(60px) translateY(-22px)}
+.monument:hover .bar.b3{transform:translateZ(34px) translateY(-10px)}
+.monument .ach{position:absolute;top:0;left:0;right:0;text-align:center;font-weight:800;font-size:3rem;
+  letter-spacing:.25em;color:#9b9ea6;transform:translateZ(30px);font-family:'Sora'}
+.monument .glow{position:absolute;bottom:0;left:-40px;right:-40px;height:50px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(246,125,48,.45),transparent 70%);filter:blur(8px);transform:translateZ(-60px)}
+.monument .ring{position:absolute;bottom:14px;left:-30px;right:-30px;height:80px;border:1.5px solid rgba(246,125,48,.5);
+  border-radius:50%;transform:rotateX(76deg) translateZ(-20px);animation:spin 14s linear infinite}
+@keyframes spin{from{transform:rotateX(76deg) rotate(0)}to{transform:rotateX(76deg) rotate(360deg)}}
+
+/* ====== stats ====== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border-block:1px solid rgba(255,255,255,.1)}
+.stat{background:var(--navy);padding:2.4rem 1.5rem;text-align:center;transition:background .5s,transform .5s;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,var(--orange),transparent);transition:width .4s;opacity:.18}
+.stat:hover{background:#03073f;transform:translateY(-6px)}
+.stat:hover::before{width:100%}
+.stat .num{font-size:2.6rem;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums}
+.stat .lbl{color:var(--grey);font-size:.85rem;margin-top:.4rem;letter-spacing:.05em}
+
+/* ====== sections ====== */
+section{padding:5.5rem 6vw}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;line-height:1.15}
+.sec-head .bars{display:flex;gap:6px;margin-bottom:.9rem}
+.sec-head .bars i{width:9px;height:26px;background:var(--orange);border-radius:2px 2px 6px 6px;display:block}
+.sec-head .bars i:nth-child(2){height:34px;background:var(--grey)}
+.sec-head .bars i:nth-child(3){height:26px}
+.sec-sub{color:var(--grey);max-width:30rem;font-size:.95rem;line-height:1.7;font-weight:300}
+
+/* services — 3D tilt cards with morphing blob */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;perspective:1400px}
+.svc{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:2rem 1.6rem;
+  transform-style:preserve-3d;transition:transform .25s ease-out,border-radius .6s,border-color .4s,box-shadow .4s;will-change:transform}
+.svc:hover{border-radius:18px 60px 18px 60px;border-color:rgba(246,125,48,.55);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.svc .blob{width:64px;height:64px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:1.3rem;
+  background:linear-gradient(140deg,var(--orange),#c75a14);color:#fff;
+  border-radius:30% 70% 70% 30%/30% 30% 70% 70%;transition:border-radius 1s cubic-bezier(.6,.1,.2,1.4),transform .8s;transform:translateZ(46px)}
+.svc:hover .blob{border-radius:50%;transform:translateZ(70px) rotate(360deg)}
+.svc h3{font-size:1.05rem;margin-bottom:.6rem;transform:translateZ(34px)}
+.svc p{color:#a9adc6;font-size:.85rem;line-height:1.65;font-weight:300;transform:translateZ(24px)}
+.svc .more{display:inline-block;margin-top:1rem;color:var(--orange);font-size:.8rem;opacity:0;transform:translateZ(30px) translateX(-8px);transition:opacity .4s,transform .4s}
+html[dir="rtl"] .svc .more{transform:translateZ(30px) translateX(8px)}
+.svc:hover .more{opacity:1;transform:translateZ(30px) translateX(0)}
+
+/* funds */
+.light{background:var(--ice);color:var(--ink)}
+.light .sec-sub{color:#5b5f78}
+.fund-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;perspective:1400px}
+.fund{background:#fff;border-radius:14px;padding:1.6rem;position:relative;overflow:hidden;
+  transform-style:preserve-3d;transition:transform .25s ease-out,border-radius .55s,box-shadow .45s;box-shadow:0 4px 16px rgba(7,10,60,.08)}
+.fund::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--navy));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s}
+html[dir="rtl"] .fund::after{transform-origin:right}
+.fund:hover{border-radius:14px 14px 48px 14px;box-shadow:0 28px 56px rgba(7,10,60,.22)}
+.fund:hover::after{transform:scaleX(1)}
+.fund .tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  padding:.28rem .7rem;border-radius:14px;background:rgba(0,5,62,.07);color:var(--navy);margin-bottom:1rem;transition:background .4s,color .4s}
+.fund:hover .tag{background:var(--orange);color:#fff}
+.fund .tag.gold{background:rgba(246,125,48,.14);color:#b35309}
+.fund h3{font-size:1rem;color:var(--navy);min-height:2.6em;line-height:1.3}
+.fund .nav-row{display:flex;align-items:baseline;gap:.5rem;margin-top:1rem}
+.fund .price{font-size:1.7rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.fund .cur{color:var(--grey);font-size:.8rem}
+.fund .meta{color:#7a7e96;font-size:.74rem;margin-top:.5rem}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
+.about .logo-card{background:linear-gradient(150deg,#03073f,#0c1260);border:1px solid rgba(255,255,255,.1);
+  border-radius:24px;display:grid;place-items:center;padding:3rem;transition:border-radius .7s,transform .5s}
+.about .logo-card:hover{border-radius:60px 24px 60px 24px;transform:rotate(-1.5deg) scale(1.02)}
+.about .logo-card img{width:200px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+.about p{color:#b9bdd6;line-height:1.85;font-weight:300;margin-bottom:1.1rem}
+.about p b{color:#fff}
+
+/* ====== news feed ====== */
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.tab{border:1px solid rgba(255,255,255,.22);padding:.5rem 1.2rem;border-radius:24px;font-size:.84rem;color:#c6c9dd;transition:all .35s}
+.tab:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.tab.active{background:var(--orange);border-color:var(--orange);color:#1a0b00;font-weight:700;border-radius:10px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;perspective:1400px}
+.news{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;
+  transform-style:preserve-3d;transition:transform .25s ease-out,border-radius .55s,border-color .4s,opacity .4s;will-change:transform}
+.news:hover{border-radius:16px 50px 16px 50px;border-color:rgba(246,125,48,.5)}
+.news.hide{display:none}
+.news .src{display:flex;align-items:center;gap:.55rem;font-size:.72rem;color:var(--grey);letter-spacing:.06em}
+.news .src .dot{width:9px;height:9px;border-radius:3px;background:var(--orange);transition:border-radius .5s,transform .5s}
+.news:hover .src .dot{border-radius:50%;transform:scale(1.4)}
+.news .src.social .dot{background:#3d6cf5}
+.news .src.media .dot{background:var(--grey)}
+.news h3{font-size:1rem;line-height:1.45;font-weight:600;transform:translateZ(26px)}
+.news p{color:#a9adc6;font-size:.84rem;line-height:1.65;font-weight:300;flex:1}
+.news .foot{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--grey)}
+.news .foot a{color:var(--orange)}
+.badge{font-size:.64rem;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.2rem .6rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* footer */
+footer{background:#020314;padding:3.5rem 6vw 2rem;border-top:1px solid rgba(255,255,255,.08)}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+footer h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:1rem}
+footer li{list-style:none;color:#a9adc6;font-size:.86rem;line-height:2;font-weight:300;transition:color .3s,padding .3s}
+footer li:hover{color:#fff;padding-inline-start:6px}
+.copy{color:#565a72;font-size:.74rem;text-align:center;border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem}
+
+/* views & reveal */
+.view{display:none}
+.view.on{display:block;animation:fadeview .5s ease}
+@keyframes fadeview{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:3rem}
+  .monument{height:330px;transform:scale(.78);margin-top:2rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:2rem}
+  .f-grid{grid-template-columns:1fr}
+  nav{order:3;width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-label="Fund prices ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<header>
+  <a class="brand" href="#" onclick="go('home');return false">
+    <img src="data:image/png;base64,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" alt="AFIM logo">
+    <span class="brand-name"><b>AFIM</b><span data-en="Al Ahly Financial Investments Management" data-ar="الأهلي لإدارة الاستثمارات المالية">Al Ahly Financial Investments Management</span></span>
+  </a>
+  <nav>
+    <button class="active" data-v="home" data-en="Home" data-ar="الرئيسية" onclick="go('home',this)">Home</button>
+    <button data-v="home" data-s="services" data-en="Services" data-ar="خدماتنا" onclick="go('home',this,'services')">Services</button>
+    <button data-v="home" data-s="funds" data-en="Funds & NAV" data-ar="الصناديق والأسعار" onclick="go('home',this,'funds')">Funds &amp; NAV</button>
+    <button data-v="home" data-s="aboutsec" data-en="About" data-ar="عن الشركة" onclick="go('home',this,'aboutsec')">About</button>
+    <button data-v="news" data-en="News Feed" data-ar="الأخبار" onclick="go('news',this)">News Feed</button>
+  </nav>
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
+  <a class="cta" href="#" data-en="Subscribe Now" data-ar="إستثمر الآن">Subscribe Now</a>
+</header>
+
+<!-- ================= HOME VIEW ================= -->
+<div class="view on" id="view-home">
+
+<section class="hero" id="hero">
+  <div>
+    <span class="eyebrow" data-en="Asset Management &nbsp;•&nbsp; Egypt &nbsp;•&nbsp; Since 1994" data-ar="إدارة الأصول • مصر • منذ ١٩٩٤">Asset Management &nbsp;•&nbsp; Egypt &nbsp;•&nbsp; Since 1994</span>
+    <h1>
+      <span data-en="Egypt's first asset manager." data-ar="أول شركة إدارة أصول في مصر.">Egypt's first asset manager.</span><br>
+      <span class="accent" data-en="Three decades of trust." data-ar="ثلاثة عقود من الثقة.">Three decades of trust.</span>
+    </h1>
+    <p class="lead" data-en="AFIM manages a diversified family of mutual funds — money market, fixed income, balanced, equity, Sharia-compliant and gold — alongside institutional portfolios, with assets under management exceeding EGP 93 billion."
+       data-ar="تدير شركة الأهلي لإدارة الاستثمارات المالية مجموعة متنوعة من صناديق الاستثمار — النقدية والدخل الثابت والمتوازنة والأسهم والمتوافقة مع الشريعة والذهب — إلى جانب محافظ المؤسسات، بأصول مُدارة تتجاوز ٩٣ مليار جنيه.">AFIM manages a diversified family of mutual funds — money market, fixed income, balanced, equity, Sharia-compliant and gold — alongside institutional portfolios, with assets under management exceeding EGP 93 billion.</p>
+    <div class="hero-actions">
+      <a class="cta big" href="#" onclick="go('home',null,'funds');return false" data-en="Explore our funds" data-ar="تعرف على صناديقنا">Explore our funds</a>
+      <a class="ghost" href="#" onclick="go('news');return false" data-en="Latest news" data-ar="آخر الأخبار">Latest news</a>
+    </div>
+  </div>
+  <div class="monument" id="monument" aria-hidden="true">
+    <div class="ach">ACH</div>
+    <div class="bar b1"><div class="face back"></div><div class="side-l"></div><div class="side-r"></div><div class="face front"></div></div>
+    <div class="bar b2"><div class="face back"></div><div class="side-l"></div><div class="side-r"></div><div class="face front"></div></div>
+    <div class="bar b3"><div class="face back"></div><div class="side-l"></div><div class="side-r"></div><div class="face front"></div></div>
+    <div class="ring"></div>
+    <div class="glow"></div>
+  </div>
+</section>
+
+<div class="stats reveal">
+  <div class="stat"><div class="num" data-count="31">0</div><div class="lbl" data-en="Years managing assets" data-ar="عاماً في إدارة الأصول">Years managing assets</div></div>
+  <div class="stat"><div class="num" data-count="9" data-suffix="+">0</div><div class="lbl" data-en="Mutual funds under management" data-ar="صندوق استثمار تحت الإدارة">Mutual funds under management</div></div>
+  <div class="stat"><div class="num" data-count="93" data-prefix="EGP " data-suffix="bn+">0</div><div class="lbl" data-en="Assets under management (Dec 2025)" data-ar="حجم الأصول المُدارة (ديسمبر ٢٠٢٥)">Assets under management (Dec 2025)</div></div>
+  <div class="stat"><div class="num" data-count="21.3" data-suffix="%" data-dec="1">0</div><div class="lbl" data-en="Asset-management market share" data-ar="الحصة السوقية لإدارة الأصول">Asset-management market share</div></div>
+</div>
+
+<section id="services">
+  <div class="sec-head reveal">
+    <div>
+      <div class="bars"><i></i><i></i><i></i></div>
+      <h2 data-en="What we do" data-ar="خدماتنا">What we do</h2>
+    </div>
+    <p class="sec-sub" data-en="Five licensed lines of business, built on disciplined risk management and a collaborative investment team."
+       data-ar="خمسة أنشطة مرخّصة، مبنية على إدارة منضبطة للمخاطر وفريق استثمار متكامل.">Five licensed lines of business, built on disciplined risk management and a collaborative investment team.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc tilt reveal"><div class="blob">◫</div>
+      <h3 data-en="Mutual Funds" data-ar="صناديق الاستثمار">Mutual Funds</h3>
+      <p data-en="Money market, fixed income, balanced, equity, Islamic and precious-metals funds — growing capital across risk profiles." data-ar="صناديق نقدية ودخل ثابت ومتوازنة وأسهم وإسلامية ومعادن نفيسة — لتنمية رأس المال عبر مستويات مخاطر مختلفة.">Money market, fixed income, balanced, equity, Islamic and precious-metals funds — growing capital across risk profiles.</p>
+      <span class="more" data-en="Read more →" data-ar="← اقرأ المزيد">Read more →</span></div>
+    <div class="svc tilt reveal"><div class="blob">▣</div>
+      <h3 data-en="Portfolio Management" data-ar="إدارة المحافظ">Portfolio Management</h3>
+      <p data-en="Tailored mandates for leading institutions, spanning asset classes and investment strategies." data-ar="محافظ مالية لمؤسسات كبرى تغطي مجموعة مختلفة من الأصول والاستراتيجيات الاستثمارية.">Tailored mandates for leading institutions, spanning asset classes and investment strategies.</p>
+      <span class="more" data-en="Read more →" data-ar="← اقرأ المزيد">Read more →</span></div>
+    <div class="svc tilt reveal"><div class="blob">◔</div>
+      <h3 data-en="Liquidity Management" data-ar="إدارة السيولة">Liquidity Management</h3>
+      <p data-en="Optimal deployment of corporate cash: analysing financial statements, mapping cash flows, selecting the right instruments." data-ar="الإدارة الأمثل للموارد المالية للمنشأة: تحليل القوائم المالية وتحديد التدفقات النقدية واختيار البدائل المناسبة.">Optimal deployment of corporate cash: analysing financial statements, mapping cash flows, selecting the right instruments.</p>
+      <span class="more" data-en="Read more →" data-ar="← اقرأ المزيد">Read more →</span></div>
+    <div class="svc tilt reveal"><div class="blob">◮</div>
+      <h3 data-en="Promotion & Underwriting" data-ar="الترويج وتغطية الاكتتاب">Promotion &amp; Underwriting</h3>
+      <p data-en="Helping SMEs scale to economic size and reach the market through primary and secondary offerings." data-ar="مساندة الشركات الصغيرة والمتوسطة للوصول إلى أحجام اقتصادية وجذب الاستثمارات عبر السوقين الأولي والثانوي.">Helping SMEs scale to economic size and reach the market through primary and secondary offerings.</p>
+      <span class="more" data-en="Read more →" data-ar="← اقرأ المزيد">Read more →</span></div>
+    <div class="svc tilt reveal"><div class="blob">⇄</div>
+      <h3 data-en="Subscription & Redemption" data-ar="تلقي الاكتتاب والاسترداد">Subscription &amp; Redemption</h3>
+      <p data-en="Receiving and executing purchase and sale orders for mutual-fund certificates." data-ar="تقديم وتنفيذ طلبات شراء وبيع وثائق صناديق الاستثمار.">Receiving and executing purchase and sale orders for mutual-fund certificates.</p>
+      <span class="more" data-en="Read more →" data-ar="← اقرأ المزيد">Read more →</span></div>
+  </div>
+</section>
+
+<section class="light" id="funds">
+  <div class="sec-head reveal">
+    <div>
+      <div class="bars"><i></i><i></i><i></i></div>
+      <h2 data-en="Funds & latest NAV" data-ar="الصناديق وأحدث أسعار الوثائق">Funds &amp; latest NAV</h2>
+    </div>
+    <p class="sec-sub" data-en="Unit prices as published on afim.com.eg. Hover any card for details." data-ar="أسعار الوثائق كما هي منشورة على afim.com.eg — مرّر المؤشر على أي بطاقة.">Unit prices as published on afim.com.eg. Hover any card for details.</p>
+  </div>
+  <div class="fund-grid" id="fundGrid"></div>
+</section>
+
+<section id="aboutsec">
+  <div class="about">
+    <div class="logo-card reveal"><img src="data:image/png;base64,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" alt="AFIM shield mark"></div>
+    <div class="reveal">
+      <div class="bars" style="display:flex;gap:6px;margin-bottom:1rem"><i style="width:9px;height:26px;background:var(--orange);border-radius:2px"></i><i style="width:9px;height:34px;background:var(--grey);border-radius:2px"></i><i style="width:9px;height:26px;background:var(--orange);border-radius:2px"></i></div>
+      <h2 data-en="About AFIM" data-ar="عن الشركة">About AFIM</h2>
+      <p style="margin-top:1.4rem" data-en="Al Ahly Financial Investments Management was the first asset-management company established in Egypt, founded in 1994 under Law 95/1992, license no. 21."
+         data-ar="تُعد شركة الأهلي لإدارة الاستثمارات المالية أول شركة إدارة أصول تأسست في مصر عام ١٩٩٤ وفقاً للقانون ٩٥ لسنة ١٩٩٢، بترخيص رقم ٢١.">Al Ahly Financial Investments Management was the first asset-management company established in Egypt, founded in 1994 under Law 95/1992, license no. 21.</p>
+      <p data-en="The firm manages money market, Islamic, balanced, equity and gold funds, in addition to portfolios for major institutions covering a range of assets and strategies. Assets under management surpassed EGP 93 billion in December 2025."
+         data-ar="تتولى الشركة إدارة صناديق نقدية وإسلامية ومتوازنة وأسهم وذهب، بالإضافة إلى محافظ مالية لمؤسسات كبرى تغطي مجموعة مختلفة من الأصول والاستراتيجيات. وقد تجاوز حجم الأصول المُدارة ٩٣ مليار جنيه في ديسمبر ٢٠٢٥.">The firm manages money market, Islamic, balanced, equity and gold funds, in addition to portfolios for major institutions covering a range of assets and strategies. Assets under management surpassed EGP 93 billion in December 2025.</p>
+      <p data-en="Our philosophy: fully integrated risk management, diligent investment analysis, and loyalty to our clients' objectives — prudent in volatile markets, ambitious on returns."
+         data-ar="فلسفتنا: إدارة متكاملة للمخاطر، وتحليل استثماري دقيق، والتزام كامل بأهداف عملائنا — حذرون في الأسواق المتقلبة، طموحون في العوائد.">Our philosophy: fully integrated risk management, diligent investment analysis, and loyalty to our clients' objectives — prudent in volatile markets, ambitious on returns.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================= NEWS VIEW ================= -->
+<div class="view" id="view-news">
+<section>
+  <div class="sec-head">
+    <div>
+      <div class="bars"><i></i><i></i><i></i></div>
+      <h2 data-en="News Feed" data-ar="الأخبار">News Feed</h2>
+    </div>
+    <p class="sec-sub" data-en="Company press releases, Egyptian media coverage and the firm's social channels — one stream." data-ar="البيانات الصحفية وتغطية الصحافة المصرية وقنوات التواصل الاجتماعي — في تدفق واحد.">Company press releases, Egyptian media coverage and the firm's social channels — one stream.</p>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-f="all" data-en="All" data-ar="الكل">All</button>
+    <button class="tab" data-f="press" data-en="Press releases" data-ar="بيانات صحفية">Press releases</button>
+    <button class="tab" data-f="media" data-en="Media coverage" data-ar="تغطية إعلامية">Media coverage</button>
+    <button class="tab" data-f="social" data-en="Social media" data-ar="السوشيال ميديا">Social media</button>
+  </div>
+  <div class="news-grid" id="newsGrid"></div>
+</section>
+</div>
+
+<footer>
+  <div class="f-grid">
+    <div>
+      <h4 data-en="Head office" data-ar="المركز الرئيسي">Head office</h4>
+      <ul>
+        <li data-en="25 Wezaret El Zeraa St., Al Moez Tower, 9th–10th floor, Dokki 12618, Giza, Egypt" data-ar="٢٥ ش وزارة الزراعة – برج المعز – الدور التاسع والعاشر – الدقي ١٢٦١٨ – الجيزة – مصر">25 Wezaret El Zeraa St., Al Moez Tower, 9th–10th floor, Dokki 12618, Giza, Egypt</li>
+        <li>(+202) 37603401 · 37603466 · 37603414</li>
+        <li>info@afim.com.eg</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-en="Services" data-ar="خدمات">Services</h4>
+      <ul>
+        <li data-en="Mutual Funds" data-ar="صناديق الاستثمار">Mutual Funds</li>
+        <li data-en="Portfolio Management" data-ar="إدارة المحافظ">Portfolio Management</li>
+        <li data-en="Liquidity Management" data-ar="إدارة السيولة">Liquidity Management</li>
+        <li data-en="Promotion & Underwriting" data-ar="الترويج وتغطية الاكتتاب">Promotion &amp; Underwriting</li>
+        <li data-en="Subscription & Redemption" data-ar="تلقي الاكتتاب والاسترداد">Subscription &amp; Redemption</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-en="Follow AFIM" data-ar="تابعنا">Follow AFIM</h4>
+      <ul>
+        <li>facebook.com/AFIM1994</li>
+        <li>linkedin.com/company/afpm</li>
+        <li data-en="We reply within 24 hours" data-ar="نقوم بالرد في غضون ٢٤ ساعة">We reply within 24 hours</li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy" data-en="Proof of concept prepared for AFIM — not a live website. NAVs and news shown are real published figures used for demonstration." data-ar="نموذج مبدئي مُعد لشركة الأهلي لإدارة الاستثمارات المالية — ليس موقعاً فعلياً. الأسعار والأخبار المعروضة أرقام منشورة فعلياً لأغراض العرض.">Proof of concept prepared for AFIM — not a live website. NAVs and news shown are real published figures used for demonstration.</p>
+</footer>
+
+<script>
+/* ============ data ============ */
+const funds=[
+ {en:"NBE Fund 1 — Cumulative Periodic Return",ar:"صندوق البنك الأهلي الأول — ذو العائد الدوري التراكمي",cat:{en:"Fixed income",ar:"دخل ثابت"},nav:"140.35",date:"28/01/2026"},
+ {en:"NBE Fund 2 — Periodic Return (Equity)",ar:"صندوق البنك الأهلي الثاني — ذو العائد الدوري (أسهم)",cat:{en:"Equity",ar:"أسهم"},nav:"301.03",date:"17/05/2026"},
+ {en:"NBE Fund 3 — Equity",ar:"صندوق البنك الأهلي الثالث — أسهم",cat:{en:"Equity",ar:"أسهم"},nav:"600.20",date:"2026"},
+ {en:"NBE Fund 4 — Money Market, Daily Cumulative",ar:"صندوق البنك الأهلي الرابع — النقدي ذو العائد اليومي",cat:{en:"Money market",ar:"نقدي"},nav:"—",date:"2026"},
+ {en:"NBE Fund 5 — Cumulative Return & Prizes",ar:"صندوق البنك الأهلي الخامس — ذو العائد التراكمي والجوائز",cat:{en:"Equity",ar:"أسهم"},nav:"42.30",date:"18/01/2026"},
+ {en:"NBE Fund 7",ar:"صندوق البنك الأهلي السابع",cat:{en:"Equity",ar:"أسهم"},nav:"306.58",date:"16/02/2026"},
+ {en:"Al Ahly Hayah — Balanced (with Misr Life)",ar:"صندوق الأهلي حياة — متوازن (مع مصر لتأمينات الحياة)",cat:{en:"Balanced",ar:"متوازن"},nav:"337.50",date:"2026"},
+ {en:"Bashayer — Sharia-compliant (with Al Baraka)",ar:"صندوق بشائر — متوافق مع الشريعة (مع بنك البركة)",cat:{en:"Islamic",ar:"إسلامي"},nav:"370.14",date:"24/05/2026"},
+ {en:"Dahab — Gold Fund (with Evolve)",ar:"صندوق دهب — للاستثمار في الذهب (مع إيفولف)",cat:{en:"Precious metals",ar:"معادن نفيسة"},gold:true,nav:"195.20",date:"2026"},
+];
+const news=[
+ {f:"press",src:"AFIM Press Release",d:"Dec 2025",
+  en:{t:"AUM surpasses EGP 93 billion",b:"Assets under management exceeded EGP 93bn in December 2025, with a 21.3% share of Egypt's asset-management market — confirming AFIM's position as the market leader since 1994."},
+  ar:{t:"الأصول المُدارة تتجاوز ٩٣ مليار جنيه",b:"تجاوز حجم الأصول المُدارة ٩٣ مليار جنيه في ديسمبر ٢٠٢٥، بحصة سوقية ٢١٫٣٪ من سوق إدارة الأصول في مصر — تأكيداً لريادة الشركة منذ ١٩٩٤."}},
+ {f:"media",src:"Al-Dostor",d:"03 Dec 2025",
+  en:{t:"Tharwa Hayah partners with AFIM and Evolve on the Dahab fund",b:"Contact Financial's life-insurance arm announced a strategic partnership including exclusive purchases of Dahab gold-fund certificates for unit-linked savings policies. AFIM's MD & CIO Adel El-Waly: the deal reflects leading institutions' trust in our fund-management capabilities."},
+  ar:{t:"«ثروة حياة» تتشارك مع «الأهلي» و«إيفولف» في صندوق دهب",b:"أعلنت ذراع تأمينات الحياة لمجموعة كونتكت المالية شراكة استراتيجية تتضمن شراءً حصرياً لوثائق صندوق دهب وتوظيفها داخل وثائق الادخار المرتبطة بوحدات الاستثمار. وصرّح عادل الوالي، العضو المنتدب ورئيس الاستثمار، بأن الشراكة تعكس ثقة مؤسسات رائدة في خبرات الشركة."}},
+ {f:"media",src:"Masrawy",d:"Apr 2026",
+  en:{t:"Gold funds momentum: Dahab cited among Egypt's leading gold vehicles",b:"Coverage of Egypt's growing gold-fund segment highlighted Dahab — launched June 2024 by AFIM with Evolve — noted for its daily cumulative return as investors turn to gold as a safe haven."},
+  ar:{t:"زخم صناديق الذهب: «دهب» ضمن أبرز صناديق الذهب في مصر",b:"أبرزت التغطيات الصحفية لقطاع صناديق الذهب المتنامي صندوق «دهب» الذي أطلقته الشركة مع إيفولف في يونيو ٢٠٢٤، والمتميز بعائد يومي تراكمي مع اتجاه المستثمرين للذهب كملاذ آمن."}},
+ {f:"press",src:"AFIM Press Release",d:"06 Feb 2024",
+  en:{t:"AFIM funds ranked first for 2023 performance",b:"Mutual funds under AFIM management took the top positions among Egyptian funds for 2023, across money-market and equity categories."},
+  ar:{t:"صناديق الشركة تحتل المراكز الأولى عن عام ٢٠٢٣",b:"احتلت صناديق الاستثمار تحت إدارة شركة الأهلي لإدارة الاستثمارات المالية المراكز الأولى بين الصناديق المصرية عن عام ٢٠٢٣."}},
+ {f:"media",src:"FRA / Bloom Gate",d:"Jul 2024",
+  en:{t:"Dahab oversubscribed 3x at launch",b:"The Financial Regulatory Authority reported Dahab's IPO closed on 4 July 2024 with over EGP 30 million in subscriptions — triple the EGP 10 million target — making it Egypt's third licensed gold fund."},
+  ar:{t:"تغطية اكتتاب «دهب» ٣ أضعاف المستهدف",b:"أفادت الهيئة العامة للرقابة المالية بإغلاق باب الاكتتاب في ٤ يوليو ٢٠٢٤ بإجمالي يزيد على ٣٠ مليون جنيه، بما يفوق المستهدف البالغ ١٠ ملايين جنيه — ليصبح ثالث صناديق الذهب المرخصة في مصر."}},
+ {f:"press",src:"AFIM Press Release",d:"14 May 2023",
+  en:{t:"Tamayoz fund offering opens",b:"AFIM announced the launch of the Tamayoz fund, expanding its product family for retail investors through NBE branches."},
+  ar:{t:"طرح صندوق تميز",b:"أعلنت الشركة عن طرح صندوق «تميز»، توسعةً لباقة منتجاتها للأفراد عبر فروع البنك الأهلي المصري."}},
+ {f:"social",src:"LinkedIn · @afpm",d:"2026",
+  en:{t:"We manage 7+ mutual funds and institutional portfolios",b:"Our investment philosophy: fully integrated risk management, diligent analysis and a collaborative team — serving clients' best interests in volatile markets. #AssetManagement #Egypt"},
+  ar:{t:"ندير أكثر من ٧ صناديق استثمار ومحافظ مؤسسية",b:"فلسفتنا الاستثمارية: إدارة متكاملة للمخاطر وتحليل دقيق وفريق متعاون — لخدمة مصالح عملائنا في الأسواق المتقلبة. #إدارة_الأصول #مصر"}},
+ {f:"social",src:"Facebook · AFIM1994",d:"2024",
+  en:{t:"Fund 4 October coupon distributed",b:"Cash coupon distribution announced for NBE Fund 4 (money market) certificate holders — one of a regular cadence of distributions communicated on our page."},
+  ar:{t:"توزيع كوبون نقدي للصندوق الرابع",b:"الإعلان عن توزيع كوبون نقدي لحملة وثائق صندوق البنك الأهلي الرابع النقدي — ضمن سلسلة توزيعات دورية نعلنها عبر صفحتنا."}},
+ {f:"media",src:"Capital News",d:"Dec 2021",
+  en:{t:"NBE & Misr Life launch 'Al Ahly Hayah' under AFIM management",b:"The National Bank of Egypt and Misr Life Insurance launched the Al Ahly Hayah fund managed by AFIM, supporting financial inclusion with subscription through NBE branches nationwide."},
+  ar:{t:"البنك الأهلي ومصر لتأمينات الحياة يطلقان «الأهلي حياة» بإدارة الشركة",b:"أطلق البنك الأهلي المصري وشركة مصر لتأمينات الحياة صندوق «الأهلي حياة» تحت إدارة الشركة، دعماً للشمول المالي مع إتاحة الاكتتاب عبر فروع البنك في جميع أنحاء الجمهورية."}},
+];
+
+/* ============ render ============ */
+let lang='en';
+function renderFunds(){
+  document.getElementById('fundGrid').innerHTML=funds.map(f=>`
+   <div class="fund tilt reveal in">
+     <span class="tag ${f.gold?'gold':''}">${f.cat[lang]}</span>
+     <h3>${f[lang]}</h3>
+     <div class="nav-row"><span class="price">${f.nav}</span><span class="cur">${lang==='en'?'EGP / unit':'جنيه / وثيقة'}</span></div>
+     <div class="meta">${lang==='en'?'Weekly pricing · as of ':'تسعير أسبوعي · بتاريخ '}${f.date}</div>
+   </div>`).join('');
+  bindTilt();
+}
+function renderNews(filter='all'){
+  document.getElementById('newsGrid').innerHTML=news.filter(n=>filter==='all'||n.f===filter).map(n=>`
+   <article class="news tilt">
+     <div class="src ${n.f}"><span class="dot"></span>${n.src} · ${n.d}
+       <span class="badge" style="margin-inline-start:auto">${{press:{en:'Press',ar:'بيان'},media:{en:'Media',ar:'صحافة'},social:{en:'Social',ar:'سوشيال'}}[n.f][lang]}</span></div>
+     <h3>${n[lang].t}</h3>
+     <p>${n[lang].b}</p>
+     <div class="foot"><a href="#">${lang==='en'?'Read more →':'← اقرأ المزيد'}</a></div>
+   </article>`).join('');
+  bindTilt();
+}
+function renderTicker(){
+  const items=funds.filter(f=>f.nav!=='—').map(f=>`<span><b>${f[lang].split('—')[0].trim()}</b> <em>${f.nav} ${lang==='en'?'EGP':'جم'}</em></span>`).join('');
+  document.getElementById('tickerTrack').innerHTML=items+items;
+}
+
+/* ============ interactions ============ */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bindTilt(){
+  if(reduce) return;
+  document.querySelectorAll('.tilt').forEach(el=>{
+    if(el._t) return; el._t=1;
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`rotateY(${x*14}deg) rotateX(${ -y*12}deg) translateY(-6px) scale(1.02)`;
+    });
+    el.addEventListener('mouseleave',()=>{el.style.transform='';});
+  });
+}
+/* hero monument parallax */
+const mon=document.getElementById('monument'), hero=document.getElementById('hero');
+if(!reduce){hero.addEventListener('mousemove',e=>{
+  const r=hero.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  mon.style.transform=`rotateY(${x*26}deg) rotateX(${8-y*16}deg)`;
+});
+hero.addEventListener('mouseleave',()=>{mon.style.transform='rotateY(-12deg) rotateX(8deg)';});}
+mon.style.transform='rotateY(-12deg) rotateX(8deg)';
+
+/* counters */
+let counted=false;
+function countUp(){
+  if(counted) return; counted=true;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const end=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0),
+          pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+    const t0=performance.now();
+    (function step(t){
+      const p=Math.min((t-t0)/1600,1), v=(end*(1-Math.pow(1-p,3))).toFixed(dec);
+      el.textContent=pre+v+suf;
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  });
+}
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');
+    if(e.target.closest('.stats')) countUp();}
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* views */
+function go(v,btn,scrollTo){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  (btn||document.querySelector(`nav button[data-v="${v}"]`)).classList.add('active');
+  window.scrollTo({top:0});
+  if(scrollTo) setTimeout(()=>document.getElementById(scrollTo).scrollIntoView({behavior:'smooth'}),60);
+  if(v==='news') renderNews(currentFilter);
+}
+let currentFilter='all';
+document.getElementById('tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); currentFilter=t.dataset.f; renderNews(currentFilter);
+});
+
+/* language */
+function toggleLang(){
+  lang = lang==='en' ? 'ar' : 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = lang==='en' ? 'العربية' : 'English';
+  document.querySelectorAll('[data-en]').forEach(el=>{ el.innerHTML = el.dataset[lang]; });
+  renderFunds(); renderNews(currentFilter); renderTicker(); counted=true;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    el.textContent=(el.dataset.prefix||'')+el.dataset.count+(el.dataset.suffix||'');
+  });
+}
+
+renderFunds(); renderNews(); renderTicker(); bindTilt();
+</script>
+</body>
+</html>
